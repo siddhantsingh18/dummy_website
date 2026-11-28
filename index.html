@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="A demo IPO information portal with fictional companies and sample market data.">
+  <title>Listing in IPO — IPOs, without the noise</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="demo-banner"><span class="demo-dot"></span> DEMO EXPERIENCE <span>All companies and market data on this website are fictional.</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Listing in IPO home">
+      <span class="brand-mark">li<span>.</span></span>
+      <span class="brand-name">listing <b>in IPO</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#market">IPO Dashboard</a>
+      <a href="#upcoming">Upcoming</a>
+      <a href="#open">Open IPOs</a>
+      <a href="#listed">Listed</a>
+    </nav>
+    <a class="nav-cta" href="#market">Explore IPOs <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="homeView">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR IPO MARKET, MADE SIMPLE</div>
+        <h1>Find your next<br><em>market moment.</em></h1>
+        <p>Track upcoming IPOs, follow live subscriptions, and see how new listings are performing — all in one place.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#market">Explore IPOs <span>↗</span></a>
+          <a class="text-link" href="#gmp">See today's GMP <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="proof-avatars"><span>↗</span><span>◎</span><span>＋</span></div><span>Clear updates. Smarter decisions.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a rising IPO chart">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-label label-top"><span class="mini-arrow">↗</span><div><b>Market is moving</b><small>Explore what's new</small></div></div>
+        <div class="chart-card">
+          <div class="chart-heading"><div><small>IPO ACTIVITY</small><strong>Market pulse</strong></div><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="chart-value">+18.6% <span>↗</span></div>
+          <div class="chart-subtitle">Sample listing performance</div>
+          <svg class="chart" viewBox="0 0 360 130" role="img" aria-label="Decorative upward market chart">
+            <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9e8ca" stop-opacity=".65"/><stop offset="1" stop-color="#b9e8ca" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 104 C20 96 24 110 43 90 S71 90 89 74 119 89 139 65 163 75 182 56 210 66 229 43 252 54 273 34 301 44 322 22 346 28 360 7 V130 H0Z" fill="url(#chartFill)"/>
+            <path d="M0 104 C20 96 24 110 43 90 S71 90 89 74 119 89 139 65 163 75 182 56 210 66 229 43 252 54 273 34 301 44 322 22 346 28 360 7" fill="none" stroke="#15935d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="360" cy="7" r="5" fill="#15935d" stroke="white" stroke-width="3"/>
+          </svg>
+          <div class="chart-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>TODAY</span></div>
+        </div>
+        <div class="art-label label-bottom"><span class="label-icon">✳</span><div><b>Stay in the know</b><small>From opening to listing</small></div></div>
+        <div class="art-sparkle sparkle-one">✳</div><div class="art-sparkle sparkle-two">✦</div>
+      </div>
+    </section>
+
+    <section class="wrap market-overview" id="market">
+      <div class="section-heading overview-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE BIG PICTURE</div><h2>Your market <em>at a glance.</em></h2></div>
+        <span class="updated-label"><span class="pulse-dot"></span> DEMO DATA · UPDATED TODAY</span>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-card overview-main"><div class="overview-top"><span>IPOs to watch</span><span class="card-icon">◈</span></div><strong id="watchCount">—</strong><div class="overview-foot"><span class="up-tick">↗</span> Upcoming & currently open</div><div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="overview-card"><div class="overview-top"><span>Open right now</span><span class="card-icon icon-green">↗</span></div><strong id="openCount">—</strong><div class="overview-foot"><span class="status-dot green-dot"></span> Accepting applications</div></article>
+        <article class="overview-card"><div class="overview-top"><span>Recently listed</span><span class="card-icon icon-purple">✳</span></div><strong id="listedCount">—</strong><div class="overview-foot"><span class="up-tick">↗</span> Fresh on the exchange</div></article>
+        <article class="overview-card"><div class="overview-top"><span>Avg. listing gain</span><span class="card-icon icon-orange">％</span></div><strong id="avgGain">—</strong><div class="overview-foot">Across our sample listings</div></article>
+      </div>
+    </section>
+
+    <section class="wrap spotlight-section" id="open">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> OPEN FOR SUBSCRIPTION</div><h2>Make your <em>move.</em></h2></div>
+        <a class="text-link" href="#market">View all IPOs <span>↗</span></a>
+      </div>
+      <div class="spotlight-grid" id="spotlightGrid"></div>
+    </section>
+
+    <section class="market-section" id="all-ipos">
+      <div class="wrap">
+        <div class="section-heading market-title">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE IPO LINEUP</div><h2>Every IPO. <em>One view.</em></h2></div>
+          <p>From first announcement to market debut, find the details you need to stay one step ahead.</p>
+        </div>
+        <div class="filter-bar" id="marketFilters">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search companies..." autocomplete="off"><kbd>/</kbd></label>
+          <label class="filter-select"><span class="sr-only">Filter IPOs by status</span><select id="statusFilter"><option value="all">All statuses</option><option value="upcoming">Upcoming</option><option value="open">Open</option><option value="closed">Closed</option><option value="listed">Recently listed</option></select><span>⌄</span></label>
+          <span class="results-count" id="resultsCount" aria-live="polite"></span>
+        </div>
+        <div id="noResults" class="no-results" hidden><span>⌕</span><h3>No IPOs found</h3><p>Try a different company name or status.</p></div>
+        <section class="listing-group" id="upcoming"><div class="group-heading"><div><span class="group-marker marker-purple"></span><h3>Upcoming IPOs</h3><span class="group-count" id="upcomingCount"></span></div><span>Not open yet</span></div><div class="ipo-grid" id="upcomingGrid"></div></section>
+        <section class="listing-group" id="open-list"><div class="group-heading"><div><span class="group-marker marker-green"></span><h3>Open for subscription</h3><span class="group-count" id="openListCount"></span></div><span>Apply while it's open</span></div><div class="ipo-grid" id="openGrid"></div></section>
+        <section class="listing-group" id="closed"><div class="group-heading"><div><span class="group-marker marker-orange"></span><h3>Closed IPOs</h3><span class="group-count" id="closedCount"></span></div><span>Subscription ended</span></div><div class="ipo-grid" id="closedGrid"></div></section>
+      </div>
+    </section>
+
+    <section class="wrap insights-section" id="gmp">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> UNOFFICIAL MARKET INDICATOR</div><h2>IPO GMP <em>tracker.</em></h2></div>
+        <span class="plain-tag">SAMPLE DATA ONLY</span>
+      </div>
+      <div class="insights-grid">
+        <div class="data-panel">
+          <div class="panel-heading"><div><strong>Grey market premium</strong><span>Indicative figures for demonstration</span></div><span class="panel-icon">↗</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Company</th><th>Price band</th><th>GMP</th><th>Est. premium</th></tr></thead><tbody id="gmpTable"></tbody></table></div>
+          <p class="table-note">GMP is an unofficial, speculative indicator and is not a guarantee of listing price or return.</p>
+        </div>
+        <div class="gmp-note"><div class="note-icon">✳</div><div class="eyebrow">A QUICK NOTE</div><h3>Curious about GMP?</h3><p>Grey Market Premium is an unofficial estimate of demand before an IPO lists. Treat it as a conversation starter, not a crystal ball.</p><a href="#learn-gmp" id="gmpLearnMore" class="text-link">A little more context <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="performance-section" id="listed">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE MARKET DEBUT</div><h2>First day on the <em>board.</em></h2></div>
+          <p>Issue price versus listing price for our recently listed sample companies.</p>
+        </div>
+        <div class="performance-panel"><div class="table-wrap"><table><thead><tr><th>Company</th><th>Issue price</th><th>Listing price</th><th>Listing gain / loss</th><th>Listed on</th><th></th></tr></thead><tbody id="performanceTable"></tbody></table></div><div class="performance-foot"><span>Showing fictional demonstration data</span><a href="#market" class="text-link">Browse IPOs <span>↗</span></a></div></div>
+      </div>
+    </section>
+    <section class="bottom-cta wrap"><div class="cta-orb">✳</div><div><div class="eyebrow">A CLEARER VIEW OF WHAT'S NEXT</div><h2>Good things start with <em>knowing.</em></h2></div><a href="#market" class="button button-light">Explore the IPO lineup <span>↗</span></a></section>
+  </main>
+  <main id="detailView" class="wrap detail-view" hidden></main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">li<span>.</span></span><span class="brand-name">listing <b>in IPO</b></span></a><p>A demo IPO information portal. Not investment advice.</p><span>© 2026 Listing in IPO <span class="footer-divider">·</span> All data is fictional</span></div></footer>
+</body>
+</html>
